@@ -640,18 +640,35 @@ select {
     font-weight: 600;
 }
 
+
 .project-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--secondary);
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background-color: #101828;
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
+    border: 2px solid #101828;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .project-link:hover {
-    color: var(--primary);
+    background-color: #D6A52B;
+    border-color: #D6A52B;
+    color: #101828;
+    transform: translateY(-3px);
 }
+
+.project-link i {
+    color: inherit;
+}
+
 
 /* 14. MÉTHODE DE TRAVAIL */
 .process-grid {
@@ -1081,4 +1098,111 @@ select {
 
 .whatsapp-float:hover {
     transform: scale(1.1);
+}
+
+
+/* ==============================
+   PAGE MERCI
+============================== */
+
+.thank-you-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #F8FAFC;
+}
+
+.thank-you-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 55px 35px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(16, 24, 40, 0.08);
+}
+
+.thank-you-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D6A52B;
+    color: #101828;
+    font-size: 35px;
+    border-radius: 50%;
+}
+
+.thank-you-label {
+    color: #D6A52B;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.thank-you-card h1 {
+    color: #101828;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.thank-you-text {
+    color: #475467;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.thank-you-subtext {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.thank-you-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.thank-you-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.thank-you-footer {
+    border-top: 1px solid #E2E8F0;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #64748B;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .thank-you-card {
+        padding: 40px 20px;
+    }
+
+    .thank-you-card h1 {
+        font-size: 25px;
+    }
+
+    .thank-you-buttons {
+        flex-direction: column;
+    }
+
+    .thank-you-buttons .btn {
+        width: 100%;
+    }
+
 }
