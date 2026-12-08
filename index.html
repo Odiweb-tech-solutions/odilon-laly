@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ODIWEB TECH SOLUTIONS | Développement Web</title>
+
+    <meta name="description"
+          content="ODIWEB TECH SOLUTIONS accompagne les entreprises et entrepreneurs dans la création de sites web professionnels et de boutiques en ligne.">
+
+    <meta name="author" content="Odilon Laly">
+    <meta name="theme-color" content="#101828">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header" id="header">
+
+    <div class="container header-container">
+
+        <!-- LOGO -->
+        <a href="#home" class="logo">
+            ODIWEB
+            <span>TECH SOLUTIONS</span>
+        </a>
+
+        <!-- MENU PRINCIPAL -->
+        <nav class="navbar" id="navbar">
+
+            <a href="#home" data-i18n="nav.home">
+                Accueil
+            </a>
+
+            <a href="#about" data-i18n="nav.about">
+                À propos
+            </a>
+
+            <a href="#skills" data-i18n="nav.skills">
+                Compétences
+            </a>
+
+            <a href="#services" data-i18n="nav.services">
+                Services
+            </a>
+
+            <a href="#projects" data-i18n="nav.projects">
+                Projets
+            </a>
+
+            <a href="#contact" data-i18n="nav.contact">
+                Contact
+            </a>
+
+        </nav>
+
+        <!-- ACTIONS DU HEADER -->
+        <div class="header-actions">
+
+            <!-- LANGUE -->
+            <div class="language-selector">
+
+                <button id="language-toggle"
+                        class="language-toggle"
+                        type="button"
+                        aria-label="Changer de langue">
+
+                    <i class="fas fa-globe"></i>
+
+                    <span id="current-language">FR</span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+                <div class="language-menu" id="language-menu">
+
+                    <button type="button"
+                            data-lang="fr">
+                        Français
+                    </button>
+
+                    <button type="button"
+                            data-lang="en">
+                        English
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- BOUTON CONTACT -->
+            <a href="#contact"
+               class="header-contact"
+               data-i18n="nav.cta">
+
+                Discutons
+
+            </a>
+
+            <!-- MENU MOBILE -->
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-container">
+
+        <!-- TEXTE PRINCIPAL -->
+        <div class="hero-content">
+
+            <span class="hero-label"
+                  data-i18n="hero.label">
+
+                <i class="fas fa-circle"></i>
+                Solutions digitales professionnelles
+
+            </span>
+
+            <h1 data-i18n="hero.title">
+                Donnons vie à vos idées grâce à la technologie.
+            </h1>
+
+            <p class="hero-description"
+               data-i18n="hero.description">
+
+                Nous accompagnons les entrepreneurs et les entreprises
+                dans leur transformation digitale grâce à des solutions
+                web modernes, professionnelles et adaptées à leurs besoins.
+
+            </p>
+
+            <!-- BOUTONS -->
+            <div class="hero-buttons">
+
+                <a href="#services"
+                   class="btn btn-primary"
+                   data-i18n="hero.button1">
+
+                    Découvrir nos services
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+                <a href="#projects"
+                   class="btn btn-outline"
+                   data-i18n="hero.button2">
+
+                    Voir nos réalisations
+
+                </a>
+
+            </div>
+
+            <!-- INFORMATIONS -->
+            <div class="hero-trust">
+
+                <div class="trust-item">
+
+                    <i class="fas fa-code"></i>
+
+                    <span data-i18n="hero.trust1">
+                        Développement web
+                    </span>
+
+                </div>
+
+                <div class="trust-item">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                    <span data-i18n="hero.trust2">
+                        Innovation digitale
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGE DU FONDATEUR -->
+        <div class="hero-image">
+
+            <div class="hero-image-frame">
+
+                <img src="images/odilon-profile.png"
+                     alt="Odilon Laly - Fondateur de ODIWEB TECH SOLUTIONS">
+
+            </div>
+
+            <!-- CARTE FLOTTANTE -->
+            <div class="hero-floating-card">
+
+                <i class="fas fa-laptop-code"></i>
+
+                <div>
+
+                    <strong data-i18n="hero.cardTitle">
+                        Solutions Web
+                    </strong>
+
+                    <span data-i18n="hero.cardDescription">
+                        Créativité & Innovation
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+  
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="about section" id="about">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-label" data-i18n="about.label">
+                Qui sommes-nous ?
+            </span>
+
+            <h2 data-i18n="about.title">
+                La technologie au service de vos ambitions.
+            </h2>
+
+            <p data-i18n="about.subtitle">
+                Nous transformons vos idées en solutions digitales
+                modernes et efficaces.
+            </p>
+
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-image">
+
+                <img src="images/odilon-profile.png"
+                     alt="Odilon Laly, fondateur de ODIWEB TECH SOLUTIONS">
+
+                <div class="about-experience-card">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                    <div>
+                        <strong data-i18n="about.cardTitle">
+                            Innovation digitale
+                        </strong>
+
+                        <span data-i18n="about.cardDescription">
+                            Créativité et technologie
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="about-content">
+
+                <h3 data-i18n="about.heading">
+                    Une vision, des solutions, des résultats.
+                </h3>
+
+                <p data-i18n="about.paragraph1">
+                    ODIWEB TECH SOLUTIONS est une marque spécialisée
+                    dans la création de solutions digitales destinées
+                    aux entrepreneurs, aux commerçants et aux entreprises.
+                </p>
+
+                <p data-i18n="about.paragraph2">
+                    Fondée par Odilon Laly, elle a pour ambition
+                    d'accompagner les professionnels dans leur
+                    développement numérique grâce à des solutions web
+                    modernes, accessibles et adaptées à leurs besoins.
+                </p>
+
+                <div class="about-values">
+
+                    <div class="value-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-i18n="about.value1">
+                            Qualité et professionnalisme
+                        </span>
+                    </div>
+
+                    <div class="value-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-i18n="about.value2">
+                            Créativité et innovation
+                        </span>
+                    </div>
+
+                    <div class="value-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-i18n="about.value3">
+                            Solutions adaptées aux besoins
+                        </span>
+                    </div>
+
+                </div>
+
+                <a href="#contact"
+                   class="btn btn-primary"
+                   data-i18n="about.button">
+                    Parlons de votre projet
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS SECTION ================= -->
+
+<section class="skills section" id="skills">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-label" data-i18n="skills.label">
+                Nos compétences
+            </span>
+
+            <h2 data-i18n="skills.title">
+                Les technologies que nous utilisons.
+            </h2>
+
+            <p data-i18n="skills.subtitle">
+                Des compétences techniques pour concevoir
+                des expériences digitales de qualité.
+            </p>
+
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <i class="fab fa-html5"></i>
+                <h3>HTML5</h3>
+                <p data-i18n="skills.html">
+                    Structure et organisation des pages web.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-css3-alt"></i>
+                <h3>CSS3</h3>
+                <p data-i18n="skills.css">
+                    Design moderne et responsive.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+                <p data-i18n="skills.js">
+                    Interactions et fonctionnalités dynamiques.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-wordpress"></i>
+                <h3>WordPress</h3>
+                <p data-i18n="skills.wordpress">
+                    Création et gestion de sites web professionnels.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-cart-shopping"></i>
+                <h3>WooCommerce</h3>
+                <p data-i18n="skills.woocommerce">
+                    Création de boutiques en ligne.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-git-alt"></i>
+                <h3>Git & GitHub</h3>
+                <p data-i18n="skills.github">
+                    Gestion et suivi des projets web.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES SECTION ================= -->
+
+<section class="services section" id="services">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-label" data-i18n="services.label">
+                Nos services
+            </span>
+
+            <h2 data-i18n="services.title">
+                Des solutions digitales pour développer votre activité.
+            </h2>
+
+            <p data-i18n="services.subtitle">
+                Nous mettons la technologie au service de votre réussite.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <!-- SERVICE 1 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+
+                <h3 data-i18n="services.service1.title">
+                    Site web vitrine
+                </h3>
+
+                <p data-i18n="services.service1.description">
+                    Présentez votre entreprise, vos activités et
+                    vos services grâce à un site web professionnel.
+                </p>
+
+                <a href="#contact"
+                   data-i18n="services.learnMore">
+                    En savoir plus
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 2 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-cart-shopping"></i>
+                </div>
+
+                <h3 data-i18n="services.service2.title">
+                    Boutique en ligne
+                </h3>
+
+                <p data-i18n="services.service2.description">
+                    Développez votre activité commerciale grâce
+                    à une boutique en ligne adaptée à vos besoins.
+                </p>
+
+                <a href="#contact"
+                   data-i18n="services.learnMore">
+                    En savoir plus
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 3 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-screwdriver-wrench"></i>
+                </div>
+
+                <h3 data-i18n="services.service3.title">
+                    Maintenance web
+                </h3>
+
+                <p data-i18n="services.service3.description">
+                    Gardez votre site web à jour, fonctionnel
+                    et améliorez son fonctionnement.
+                </p>
+
+                <a href="#contact"
+                   data-i18n="services.learnMore">
+                    En savoir plus
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS SECTION ================= -->
+
+<section class="projects section" id="projects">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-label" data-i18n="projects.label">
+                Nos réalisations
+            </span>
+
+            <h2 data-i18n="projects.title">
+                Découvrez quelques-uns de nos projets.
+            </h2>
+
+            <p data-i18n="projects.subtitle">
+                Des réalisations qui illustrent nos compétences
+                et notre savoir-faire numérique.
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJET 1 -->
+
+            <article class="project-card">
+
+                <div class="project-image">
+
+                    <img src="images/projects/project-1.png"
+                         alt="Aperçu du projet de site vitrine">
+
+                </div>
+
+                <div class="project-content">
+
+                    <span class="project-category"
+                          data-i18n="projects.project1.category">
+                        Site vitrine
+                    </span>
+
+                    <h3 data-i18n="projects.project1.title">
+                        Projet Restaurant
+                    </h3>
+
+                    <p data-i18n="projects.project1.description">
+                        Un site web moderne pour présenter
+                        un restaurant et ses services.
+                    </p>
+
+                    <div class="project-technologies">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://votre-premier-site.com"
+                       class="project-link"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-i18n="projects.visit">
+
+                        Visiter le site
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJET 2 -->
+
+            <article class="project-card">
+
+                <div class="project-image">
+
+                    <img src="images/projects/project-2.png"
+                         alt="Aperçu du projet de boutique en ligne">
+
+                </div>
+
+                <div class="project-content">
+
+                    <span class="project-category"
+                          data-i18n="projects.project2.category">
+                        E-commerce
+                    </span>
+
+                    <h3 data-i18n="projects.project2.title">
+                        Projet Boutique en ligne
+                    </h3>
+
+                    <p data-i18n="projects.project2.description">
+                        Une boutique en ligne permettant
+                        de présenter et vendre des produits.
+                    </p>
+
+                    <div class="project-technologies">
+                        <span>WordPress</span>
+                        <span>WooCommerce</span>
+                    </div>
+
+                    <a href="https://votre-deuxieme-site.com"
+                       class="project-link"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-i18n="projects.visit">
+
+                        Visiter le site
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJET 3 -->
+
+            <article class="project-card">
+
+                <div class="project-image">
+
+                    <img src="images/projects/project-3.png"
+                         alt="Aperçu du projet de site professionnel">
+
+                </div>
+
+                <div class="project-content">
+
+                    <span class="project-category"
+                          data-i18n="projects.project3.category">
+                        Site professionnel
+                    </span>
+
+                    <h3 data-i18n="projects.project3.title">
+                        Projet Entreprise
+                    </h3>
+
+                    <p data-i18n="projects.project3.description">
+                        Une plateforme web pour renforcer
+                        la présence numérique d'une entreprise.
+                    </p>
+
+                    <div class="project-technologies">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://votre-troisieme-site.com"
+                       class="project-link"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-i18n="projects.visit">
+
+                        Visiter le site
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+          </section>
+                  
+</main>
+
+<!-- JavaScript -->
+<script src="translations.js"></script>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+
+</body>
+      </html>
+  
