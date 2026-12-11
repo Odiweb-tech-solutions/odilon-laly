@@ -1218,113 +1218,172 @@
 
             <!-- FORMULAIRE DE CONTACT -->
 
-            <div class="contact-form-container">
 
-                <form action="merci.html"
-                      method="GET"
-                      class="contact-form"
-                      id="contact-form">
+<div class="contact-form-container">
 
-                    <div class="form-group">
+    <h3>Envoyez-nous un message</h3>
 
-                        <label for="name" data-i18n="contact.name">
-                            Nom complet
-                        </label>
+    <form action="https://formsubmit.co/odilonlaly000@gmail.com"
+          method="POST"
+          class="contact-form">
 
-                        <input type="text"
-                               id="name"
-                               name="name"
-                               data-i18n-placeholder="contact.namePlaceholder"
-                               placeholder="Entrez votre nom"
-                               required>
+        <!-- CONFIGURATION FORMSUBMIT -->
 
-                    </div>
+        <input type="hidden"
+               name="_subject"
+               value="Nouvelle demande - ODIWEB TECH SOLUTIONS">
 
+        <input type="hidden"
+               name="_next"
+               value="https://odiweb-tech-solutions.github.io/odilon-laly/merci.html">
 
-                    <div class="form-group">
+        <input type="hidden"
+               name="_template"
+               value="table">
 
-                        <label for="email" data-i18n="contact.email">
-                            Adresse email
-                        </label>
+        <!-- Protection anti-spam -->
 
-                        <input type="email"
-                               id="email"
-                               name="email"
-                               data-i18n-placeholder="contact.emailPlaceholder"
-                               placeholder="Entrez votre adresse email"
-                               required>
+        <input type="text"
+               name="_honey"
+               style="display:none"
+               tabindex="-1"
+               autocomplete="off">
 
-                    </div>
+        <!-- NOM DU CLIENT -->
 
+        <div class="form-group">
 
-                    <div class="form-group">
+            <label for="client-name">Votre nom complet</label>
 
-                        <label for="subject" data-i18n="contact.subject">
-                            Sujet du projet
-                        </label>
+            <input type="text"
+                   id="client-name"
+                   name="Nom du client"
+                   placeholder="Entrez votre nom"
+                   required>
 
-                        <select id="subject"
-                                name="subject"
-                                required>
+        </div>
 
-                            <option value=""
-                                    data-i18n="contact.subjectPlaceholder">
-                                Choisissez un service
-                            </option>
+        <!-- EMAIL -->
 
-                            <option value="Site vitrine"
-                                    data-i18n="contact.option1">
-                                Site vitrine
-                            </option>
+        <div class="form-group">
 
-                            <option value="Boutique en ligne"
-                                    data-i18n="contact.option2">
-                                Boutique en ligne
-                            </option>
+            <label for="client-email">Votre adresse e-mail</label>
 
-                            <option value="Maintenance web"
-                                    data-i18n="contact.option3">
-                                Maintenance web
-                            </option>
+            <input type="email"
+                   id="client-email"
+                   name="Email du client"
+                   placeholder="exemple@gmail.com"
+                   required>
 
-                            <option value="Autre"
-                                    data-i18n="contact.option4">
-                                Autre projet
-                            </option>
+        </div>
 
-                        </select>
+        <!-- TELEPHONE -->
 
-                    </div>
+        <div class="form-group">
 
+            <label for="client-phone">Votre numéro WhatsApp</label>
 
-                    <div class="form-group">
+            <input type="tel"
+                   id="client-phone"
+                   name="Téléphone du client"
+                   placeholder="+229 XX XX XX XX XX">
 
-                        <label for="message" data-i18n="contact.message">
-                            Votre message
-                        </label>
+        </div>
 
-                        <textarea id="message"
-                                  name="message"
-                                  rows="6"
-                                  data-i18n-placeholder="contact.messagePlaceholder"
-                                  placeholder="Décrivez votre projet..."
-                                  required></textarea>
+        <!-- SERVICE -->
 
-                    </div>
+        <div class="form-group">
 
+            <label for="client-service">Service souhaité</label>
 
-                    <button type="submit"
-                            class="btn btn-primary form-submit"
-                            data-i18n="contact.send">
+            <select id="client-service"
+                    name="Service demandé"
+                    required>
 
-                        Envoyer ma demande
-                        <i class="fas fa-paper-plane"></i>
+                <option value="">Choisissez un service</option>
 
-                    </button>
+                <option value="Site web vitrine">
+                    Site web vitrine professionnel
+                </option>
 
-                </form>
+                <option value="Boutique en ligne">
+                    Boutique en ligne
+                </option>
 
-            </div>
+                <option value="Design graphique">
+                    Design graphique et affiche publicitaire
+                </option>
+
+                <option value="Autre demande">
+                    Autre demande
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- BUDGET -->
+
+        <div class="form-group">
+
+            <label for="client-budget">Budget estimé (facultatif)</label>
+
+            <select id="client-budget"
+                    name="Budget estimé">
+
+                <option value="">Choisissez votre budget</option>
+
+                <option value="Moins de 50 000 FCFA">
+                    Moins de 50 000 FCFA
+                </option>
+
+                <option value="50 000 à 100 000 FCFA">
+                    50 000 à 100 000 FCFA
+                </option>
+
+                <option value="100 000 à 250 000 FCFA">
+                    100 000 à 250 000 FCFA
+                </option>
+
+                <option value="Plus de 250 000 FCFA">
+                    Plus de 250 000 FCFA
+                </option>
+
+                <option value="À discuter">
+                    À discuter
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- MESSAGE -->
+
+        <div class="form-group">
+
+            <label for="client-message">Décrivez votre projet</label>
+
+            <textarea id="client-message"
+                      name="Message du client"
+                      placeholder="Expliquez-nous votre besoin..."
+                      required></textarea>
+
+        </div>
+
+        <!-- BOUTON ENVOYER -->
+
+        <button type="submit"
+                class="btn btn-primary form-submit">
+
+            Envoyer ma demande
+
+            <i class="fas fa-paper-plane"></i>
+
+        </button>
+
+    </form>
+
+</div>
 
         </div>
 
