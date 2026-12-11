@@ -1,10 +1,13 @@
-
+ 
+ 
 /* =========================================
    ODIWEB TECH SOLUTIONS
    STYLE.CSS - PARTIE 1/2
 ========================================= */
 
+
 /* 1. VARIABLES GLOBALES */
+
 :root {
     --primary: #101828;
     --secondary: #D6A52B;
@@ -18,7 +21,9 @@
     --transition: all 0.3s ease;
 }
 
+
 /* 2. RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -59,7 +64,9 @@ select {
     font: inherit;
 }
 
-/* 3. CLASSE GÉNÉRALE */
+
+/* 3. CLASSES GÉNÉRALES */
+
 .container {
     width: 90%;
     max-width: 1200px;
@@ -100,7 +107,7 @@ select {
 
 
 /* =========================================
-   HEADER - ODIWEB TECH SOLUTIONS
+   4. HEADER - ODIWEB TECH SOLUTIONS
 ========================================= */
 
 .header {
@@ -108,48 +115,62 @@ select {
     top: 0;
     left: 0;
     width: 100%;
+    min-height: 85px;
     z-index: 1000;
-    background: rgba(16, 24, 40, 0.96);
+
+    background: rgba(16, 24, 40, 0.97);
+
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
+
     border-bottom: 1px solid rgba(214, 165, 43, 0.2);
-    transition: all 0.3s ease;
+
+    transition: var(--transition);
 }
 
 .header.scrolled {
-    background: rgba(16, 24, 40, 0.98);
+    background: rgba(16, 24, 40, 0.99);
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
 }
 
 .header-container {
     min-height: 85px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 25px;
 }
+
 
 /* LOGO */
 
 .logo {
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    color: #FFFFFF;
+
+    color: var(--white);
+
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 2px;
     line-height: 1.1;
+
+    white-space: nowrap;
 }
 
 .logo span {
-    color: #D6A52B;
+    color: var(--secondary);
+
     font-size: 10px;
     letter-spacing: 3px;
+
     margin-top: 5px;
 }
 
-/* NAVIGATION */
+
+/* MENU PRINCIPAL */
 
 .navbar {
     display: flex;
@@ -158,34 +179,41 @@ select {
 }
 
 .navbar a {
+    position: relative;
+
     color: #D0D5DD;
-    text-decoration: none;
+
     font-size: 14px;
     font-weight: 500;
-    transition: color 0.3s ease;
-    position: relative;
+
+    transition: var(--transition);
 }
 
 .navbar a::after {
     content: "";
+
     position: absolute;
     left: 0;
     bottom: -8px;
+
     width: 0;
     height: 2px;
-    background: #D6A52B;
+
+    background: var(--secondary);
+
     transition: width 0.3s ease;
 }
 
 .navbar a:hover {
-    color: #D6A52B;
+    color: var(--secondary);
 }
 
 .navbar a:hover::after {
     width: 100%;
 }
 
-/* ACTIONS */
+
+/* ACTIONS DU HEADER */
 
 .header-actions {
     display: flex;
@@ -193,7 +221,8 @@ select {
     gap: 15px;
 }
 
-/* LANGUE */
+
+/* SÉLECTEUR DE LANGUE */
 
 .language-selector {
     position: relative;
@@ -202,30 +231,45 @@ select {
 .language-toggle {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+
     padding: 10px 12px;
+
     background: transparent;
-    color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 6px;
+
     cursor: pointer;
+    transition: var(--transition);
 }
 
 .language-toggle:hover {
-    border-color: #D6A52B;
-    color: #D6A52B;
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.language-toggle i,
+.language-toggle span {
+    color: inherit;
 }
 
 .language-menu {
     display: none;
+
     position: absolute;
     top: 48px;
     right: 0;
+
     min-width: 130px;
     padding: 8px;
-    background: #FFFFFF;
+
+    background: var(--white);
+
     border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .language-menu.active {
@@ -235,119 +279,174 @@ select {
 .language-menu button {
     display: block;
     width: 100%;
+
     padding: 10px;
+
     background: transparent;
     border: none;
+
+    color: var(--primary);
     text-align: left;
+
     cursor: pointer;
-    color: #101828;
     border-radius: 5px;
 }
 
 .language-menu button:hover {
-    background: #F8FAFC;
+    background: var(--light);
     color: #B8860B;
 }
 
-/* CONTACT */
+
+/* BOUTON CONTACT */
 
 .header-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 11px 20px;
-    background: #D6A52B;
-    color: #101828;
-    text-decoration: none;
+
+    background: var(--secondary);
+    color: var(--primary);
+
     font-size: 14px;
     font-weight: 700;
+
+    border: 2px solid var(--secondary);
     border-radius: 6px;
-    transition: all 0.3s ease;
+
+    transition: var(--transition);
 }
 
 .header-contact:hover {
-    background: #FFFFFF;
+    background: var(--white);
+    border-color: var(--white);
     transform: translateY(-2px);
 }
+
 
 /* MENU MOBILE */
 
 .menu-toggle {
     display: none;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #FFFFFF;
-    font-size: 22px;
+
     width: 42px;
     height: 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 6px;
+
+    font-size: 22px;
     cursor: pointer;
+
+    transition: var(--transition);
 }
 
 .menu-toggle:hover {
-    color: #D6A52B;
-    border-color: #D6A52B;
+    color: var(--secondary);
+    border-color: var(--secondary);
 }
 
 
 /* =========================================
-   HERO SECTION - DESIGN PREMIUM
+   5. HERO SECTION
 ========================================= */
 
 .hero {
     position: relative;
+
     min-height: 720px;
+
     padding: 155px 0 100px;
+
     overflow: hidden;
+
     background:
         radial-gradient(
             circle at 80% 30%,
             rgba(214, 165, 43, 0.13),
             transparent 30%
         ),
-        linear-gradient(135deg, #101828 0%, #17243B 55%, #0B1220 100%);
-    color: #FFFFFF;
+        linear-gradient(
+            135deg,
+            #101828 0%,
+            #17243B 55%,
+            #0B1220 100%
+        );
+
+    color: var(--white);
 }
+
 
 /* EFFETS LUMINEUX */
 
 .hero::before {
     content: "";
+
     position: absolute;
+
     width: 450px;
     height: 450px;
+
     top: 80px;
     right: -150px;
+
     border: 1px solid rgba(214, 165, 43, 0.15);
     border-radius: 50%;
+
     box-shadow:
         0 0 80px rgba(214, 165, 43, 0.06),
         inset 0 0 80px rgba(214, 165, 43, 0.04);
+
     pointer-events: none;
 }
 
 .hero::after {
     content: "";
+
     position: absolute;
+
     width: 300px;
     height: 300px;
+
     bottom: -180px;
     left: -100px;
+
     background: rgba(31, 111, 235, 0.12);
+
     filter: blur(80px);
     border-radius: 50%;
+
     pointer-events: none;
 }
+
+
+/* CONTENEUR HERO */
 
 .hero-container {
     position: relative;
     z-index: 2;
+
     display: grid;
+
     grid-template-columns: 1.1fr 0.9fr;
+
     align-items: center;
     gap: 65px;
 }
 
-/* TEXTE */
+
+/* TEXTE PRINCIPAL */
 
 .hero-content {
+    width: 100%;
     max-width: 650px;
 }
 
@@ -355,48 +454,67 @@ select {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+
     padding: 10px 16px;
     margin-bottom: 25px;
-    color: #D6A52B;
+
+    color: var(--secondary);
+
     background: rgba(214, 165, 43, 0.09);
+
     border: 1px solid rgba(214, 165, 43, 0.25);
     border-radius: 30px;
+
     font-size: 13px;
     font-weight: 600;
 }
 
 .hero-label i {
     font-size: 8px;
-    color: #D6A52B;
+    color: var(--secondary);
 }
 
+
+/* GRAND TITRE */
+
 .hero h1 {
-    color: #FFFFFF;
+    color: var(--white);
+
     font-size: clamp(38px, 5vw, 58px);
     line-height: 1.15;
+
     font-weight: 800;
     letter-spacing: -1.5px;
+
     margin-bottom: 25px;
 }
 
 .hero h1 span {
-    color: #D6A52B;
+    color: var(--secondary);
 }
+
+
+/* DESCRIPTION */
 
 .hero-description {
     max-width: 580px;
+
     color: #C4CAD5;
+
     font-size: 16px;
     line-height: 1.9;
+
     margin-bottom: 32px;
 }
 
-/* BOUTONS */
+
+/* BOUTONS HERO */
 
 .hero-buttons {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+
     gap: 15px;
     margin-bottom: 35px;
 }
@@ -406,38 +524,46 @@ select {
     align-items: center;
     justify-content: center;
     gap: 12px;
+
     min-height: 50px;
     padding: 14px 23px;
-    text-decoration: none;
+
     font-size: 14px;
     font-weight: 700;
+
     border-radius: 6px;
-    transition: all 0.3s ease;
+
+    transition: var(--transition);
 }
 
 .hero-buttons .btn-primary {
-    background: #D6A52B;
-    color: #101828;
-    border: 2px solid #D6A52B;
+    background: var(--secondary);
+    color: var(--primary);
+
+    border: 2px solid var(--secondary);
 }
 
 .hero-buttons .btn-primary:hover {
-    background: #FFFFFF;
-    border-color: #FFFFFF;
+    background: var(--white);
+    border-color: var(--white);
+
     transform: translateY(-3px);
 }
 
 .hero-buttons .btn-outline {
     background: transparent;
-    color: #FFFFFF;
-    border: 2px solid rgba(255,255,255,0.35);
+    color: var(--white);
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
 .hero-buttons .btn-outline:hover {
-    color: #D6A52B;
-    border-color: #D6A52B;
+    color: var(--secondary);
+    border-color: var(--secondary);
+
     transform: translateY(-3px);
 }
+
 
 /* ÉLÉMENTS DE CONFIANCE */
 
@@ -452,84 +578,120 @@ select {
     display: flex;
     align-items: center;
     gap: 10px;
+
     color: #D0D5DD;
     font-size: 13px;
 }
 
 .trust-item i {
-    color: #D6A52B;
+    color: var(--secondary);
     font-size: 17px;
 }
 
-/* PHOTO */
+
+/* =========================================
+   6. PHOTO DU FONDATEUR
+========================================= */
 
 .hero-image {
     position: relative;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     min-height: 450px;
 }
 
 .hero-image-frame {
     position: relative;
+
     width: 340px;
     height: 420px;
+
     padding: 10px;
+
     border: 2px solid rgba(214, 165, 43, 0.7);
+
     border-radius: 170px 170px 20px 20px;
+
     background: linear-gradient(
         145deg,
-        rgba(214,165,43,0.25),
-        rgba(255,255,255,0.03)
+        rgba(214, 165, 43, 0.25),
+        rgba(255, 255, 255, 0.03)
     );
-    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
 }
 
 .hero-image-frame::before {
     content: "";
+
     position: absolute;
     inset: -13px;
-    border: 1px solid rgba(214,165,43,0.3);
+
+    border: 1px solid rgba(214, 165, 43, 0.3);
+
     border-radius: inherit;
+
     pointer-events: none;
 }
 
 .hero-image-frame img {
+    display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center top;
+
     border-radius: 160px 160px 12px 12px;
-    display: block;
 }
 
-/* CARTE FLOTTANTE */
+
+/* =========================================
+   7. CARTE FLOTTANTE
+========================================= */
 
 .hero-floating-card {
     position: absolute;
+
     bottom: 35px;
     left: 0;
+
     display: flex;
     align-items: center;
     gap: 14px;
+
+    max-width: 100%;
     padding: 17px 22px;
-    background: rgba(255,255,255,0.96);
-    color: #101828;
+
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--primary);
+
     border-radius: 10px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
     animation: heroFloat 4s ease-in-out infinite;
 }
 
 .hero-floating-card > i {
+    flex-shrink: 0;
+
     width: 45px;
     height: 45px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(214,165,43,0.15);
+
+    background: rgba(214, 165, 43, 0.15);
     color: #B8860B;
+
     border-radius: 8px;
+
     font-size: 22px;
 }
 
@@ -540,26 +702,40 @@ select {
 }
 
 .hero-floating-card strong {
+    color: var(--primary);
     font-size: 14px;
-    color: #101828;
 }
 
 .hero-floating-card span {
+    color: var(--gray);
     font-size: 12px;
-    color: #64748B;
 }
+
+
+/* ANIMATION */
 
 @keyframes heroFloat {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-10px);
     }
 }
 
+/* FIN DE LA PARTIE 1 */
 
-/* 10. SECTION À PROPOS */
+/* =========================================
+   ODIWEB TECH SOLUTIONS
+   STYLE.CSS - PARTIE 2/2
+========================================= */
+
+
+/* =========================================
+   8. SECTION À PROPOS
+========================================= */
+
 .about-container {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
@@ -584,12 +760,15 @@ select {
     position: absolute;
     right: -20px;
     bottom: 25px;
+
+    max-width: 210px;
+    padding: 20px;
+
     background: var(--primary);
     color: var(--white);
-    padding: 20px;
+
     border-left: 4px solid var(--secondary);
     border-radius: 8px;
-    max-width: 210px;
 }
 
 .about-experience-card h3 {
@@ -621,10 +800,13 @@ select {
 }
 
 .value-item {
-    background: var(--light);
     padding: 15px;
+
+    background: var(--light);
+
     border-radius: 8px;
     border-bottom: 3px solid var(--secondary);
+
     font-size: 13px;
     font-weight: 700;
     color: var(--primary);
@@ -637,7 +819,11 @@ select {
     margin-bottom: 8px;
 }
 
-/* 11. COMPÉTENCES */
+
+/* =========================================
+   9. SECTION COMPÉTENCES
+========================================= */
+
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -646,10 +832,14 @@ select {
 
 .skill-card {
     padding: 30px 20px;
+
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: 10px;
+
     text-align: center;
+
     transition: var(--transition);
 }
 
@@ -676,14 +866,11 @@ select {
     font-size: 13px;
 }
 
-/* FIN DE LA PARTIE 1 */
 
 /* =========================================
-   ODIWEB TECH SOLUTIONS
-   STYLE.CSS - PARTIE 2/2
+   10. SECTION SERVICES
 ========================================= */
 
-/* 12. SERVICES */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -691,10 +878,13 @@ select {
 }
 
 .service-card {
-    background: var(--white);
-    border: 1px solid var(--border);
     padding: 35px 25px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
     border-radius: 12px;
+
     transition: var(--transition);
 }
 
@@ -707,13 +897,17 @@ select {
 .service-icon {
     width: 65px;
     height: 65px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: rgba(214, 165, 43, 0.12);
     color: var(--secondary);
+
     font-size: 28px;
     border-radius: 12px;
+
     margin-bottom: 22px;
 }
 
@@ -730,12 +924,16 @@ select {
 }
 
 .service-card a {
-    color: var(--secondary);
+    color: #B8860B;
     font-size: 14px;
     font-weight: 700;
 }
 
-/* 13. RÉALISATIONS */
+
+/* =========================================
+   11. SECTION RÉALISATIONS
+========================================= */
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -744,9 +942,12 @@ select {
 
 .project-card {
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: 12px;
+
     overflow: hidden;
+
     transition: var(--transition);
 }
 
@@ -764,7 +965,9 @@ select {
 .project-image img {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
     transition: transform 0.5s ease;
 }
 
@@ -777,9 +980,11 @@ select {
 }
 
 .project-category {
-    color: var(--secondary);
+    color: #B8860B;
+
     font-size: 12px;
     font-weight: 700;
+
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -804,36 +1009,44 @@ select {
 }
 
 .project-technologies span {
+    padding: 5px 10px;
+
     background: var(--light);
     color: var(--primary);
-    padding: 5px 10px;
+
     border-radius: 4px;
+
     font-size: 11px;
     font-weight: 600;
 }
-
 
 .project-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     padding: 12px 20px;
-    background-color: #101828;
-    color: #FFFFFF;
+
+    background: var(--primary);
+    color: var(--white);
+
     font-size: 14px;
     font-weight: 700;
-    border: 2px solid #101828;
+
+    border: 2px solid var(--primary);
     border-radius: 6px;
-    text-decoration: none;
+
     cursor: pointer;
-    transition: all 0.3s ease;
+
+    transition: var(--transition);
 }
 
 .project-link:hover {
-    background-color: #D6A52B;
-    border-color: #D6A52B;
-    color: #101828;
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--primary);
+
     transform: translateY(-3px);
 }
 
@@ -842,7 +1055,10 @@ select {
 }
 
 
-/* 14. MÉTHODE DE TRAVAIL */
+/* =========================================
+   12. MÉTHODE DE TRAVAIL
+========================================= */
+
 .process-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -851,9 +1067,12 @@ select {
 
 .process-card {
     padding: 30px 20px;
+
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: 10px;
+
     transition: var(--transition);
 }
 
@@ -865,13 +1084,17 @@ select {
 .process-number {
     width: 50px;
     height: 50px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: var(--primary);
     color: var(--secondary);
+
     font-size: 20px;
     font-weight: 800;
+
     border-radius: 50%;
     margin-bottom: 20px;
 }
@@ -887,7 +1110,11 @@ select {
     font-size: 14px;
 }
 
-/* 15. TÉMOIGNAGES */
+
+/* =========================================
+   13. TÉMOIGNAGES
+========================================= */
+
 .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -895,10 +1122,12 @@ select {
 }
 
 .testimonial-card {
-    background: var(--light);
     padding: 30px;
-    border-radius: 12px;
+
+    background: var(--light);
+
     border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .testimonial-stars {
@@ -921,11 +1150,14 @@ select {
 .author-avatar {
     width: 48px;
     height: 48px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: var(--primary);
     color: var(--secondary);
+
     border-radius: 50%;
     font-weight: 700;
 }
@@ -940,7 +1172,11 @@ select {
     font-size: 12px;
 }
 
-/* 16. FAQ */
+
+/* =========================================
+   14. FAQ
+========================================= */
+
 .faq-container {
     max-width: 850px;
     margin: 0 auto;
@@ -949,22 +1185,29 @@ select {
 .faq-item {
     border: 1px solid var(--border);
     border-radius: 8px;
+
     margin-bottom: 15px;
     overflow: hidden;
 }
 
 .faq-question {
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
+
     padding: 20px;
+
     background: var(--white);
     color: var(--primary);
+
     border: none;
+
     text-align: left;
     font-weight: 700;
+
     cursor: pointer;
 }
 
@@ -980,6 +1223,7 @@ select {
 .faq-answer {
     display: none;
     padding: 0 20px 20px;
+
     color: var(--gray);
     font-size: 14px;
 }
@@ -988,10 +1232,15 @@ select {
     display: block;
 }
 
-/* 17. CONTACT */
+
+/* =========================================
+   15. SECTION CONTACT
+========================================= */
+
 .contact-container {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
+
     gap: 50px;
     align-items: start;
 }
@@ -1018,11 +1267,14 @@ select {
 .contact-info-item i {
     width: 48px;
     height: 48px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: rgba(214, 165, 43, 0.12);
     color: var(--secondary);
+
     border-radius: 8px;
     font-size: 20px;
 }
@@ -1039,7 +1291,7 @@ select {
 }
 
 .contact-info-item a:hover {
-    color: var(--secondary);
+    color: #B8860B;
 }
 
 .contact-socials {
@@ -1051,12 +1303,16 @@ select {
 .contact-socials a {
     width: 42px;
     height: 42px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: var(--primary);
     color: var(--white);
+
     border-radius: 50%;
+
     transition: var(--transition);
 }
 
@@ -1066,12 +1322,18 @@ select {
     transform: translateY(-4px);
 }
 
-/* 18. FORMULAIRE */
+
+/* =========================================
+   16. FORMULAIRE DE CONTACT
+========================================= */
+
 .contact-form-container {
-    background: var(--light);
     padding: 35px;
-    border-radius: 12px;
+
+    background: var(--light);
+
     border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .contact-form {
@@ -1097,11 +1359,15 @@ select {
 .form-group select {
     width: 100%;
     padding: 13px 15px;
+
     border: 1px solid var(--border);
     border-radius: 6px;
+
     outline: none;
+
     background: var(--white);
     color: var(--dark);
+
     transition: var(--transition);
 }
 
@@ -1109,7 +1375,9 @@ select {
 .form-group textarea:focus,
 .form-group select:focus {
     border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(214, 165, 43, 0.12);
+
+    box-shadow: 0 0 0 3px
+        rgba(214, 165, 43, 0.12);
 }
 
 .form-group textarea {
@@ -1122,16 +1390,22 @@ select {
     border: none;
 }
 
-/* 19. FOOTER */
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
 .footer {
+    padding: 70px 0 20px;
+
     background: var(--primary);
     color: var(--white);
-    padding: 70px 0 20px;
 }
 
 .footer-container {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
     gap: 35px;
     margin-bottom: 50px;
 }
@@ -1161,9 +1435,12 @@ select {
 .footer-links a,
 .footer-contact a {
     display: block;
+
     color: #CBD5E1;
+
     font-size: 13px;
     margin-bottom: 12px;
+
     transition: var(--transition);
 }
 
@@ -1174,55 +1451,86 @@ select {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
     padding-top: 20px;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.15);
+
     text-align: center;
+
     color: #CBD5E1;
     font-size: 12px;
 }
 
-/* 20. BOUTON RETOUR EN HAUT */
+
+/* =========================================
+   18. BOUTON RETOUR EN HAUT
+========================================= */
+
 .back-to-top {
     position: fixed;
+
     right: 25px;
     bottom: 100px;
+
     width: 45px;
     height: 45px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: var(--secondary);
     color: var(--primary);
+
     border-radius: 50%;
+
     font-size: 18px;
+
     z-index: 999;
+
     box-shadow: var(--shadow);
+
     transition: var(--transition);
 }
 
 .back-to-top:hover {
     background: var(--primary);
     color: var(--white);
+
     transform: translateY(-4px);
 }
 
-/* 21. BOUTON WHATSAPP FLOTTANT */
+
+/* =========================================
+   19. BOUTON WHATSAPP FLOTTANT
+========================================= */
+
 .whatsapp-float {
     position: fixed;
+
     width: 60px;
     height: 60px;
+
     bottom: 25px;
     right: 25px;
-    background: #25D366;
-    color: var(--white);
-    border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: #25D366;
+    color: var(--white);
+
+    border-radius: 50%;
+
     font-size: 35px;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    box-shadow: 0 4px 12px
+        rgba(0, 0, 0, 0.25);
+
     z-index: 9999;
+
     transition: transform 0.3s ease;
 }
 
@@ -1230,7 +1538,11 @@ select {
     transform: scale(1.1);
 }
 
-/* 22. PETITES ANIMATIONS */
+
+/* =========================================
+   20. ANIMATIONS
+========================================= */
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -1248,77 +1560,69 @@ select {
     animation: fadeInUp 0.8s ease both;
 }
 
-/* FIN DU STYLE.CSS */
-.whatsapp-float {
-    position: fixed;
-    width: 60px;
-    height: 60px;
-    bottom: 25px;
-    right: 25px;
-    background-color: #25D366;
-    color: #ffffff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    z-index: 9999;
-    transition: transform 0.3s ease;
-}
 
-.whatsapp-float:hover {
-    transform: scale(1.1);
-}
-
-
-/* ==============================
-   PAGE MERCI
-============================== */
+/* =========================================
+   21. PAGE MERCI
+========================================= */
 
 .thank-you-page {
     min-height: 100vh;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 30px 20px;
-    background: #F8FAFC;
+
+    background: var(--light);
 }
 
 .thank-you-card {
     width: 100%;
     max-width: 650px;
+
     padding: 55px 35px;
-    background: #FFFFFF;
+
+    background: var(--white);
+
     border-radius: 16px;
+
     text-align: center;
-    box-shadow: 0 10px 40px rgba(16, 24, 40, 0.08);
+
+    box-shadow: 0 10px 40px
+        rgba(16, 24, 40, 0.08);
 }
 
 .thank-you-icon {
     width: 85px;
     height: 85px;
+
     margin: 0 auto 25px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #D6A52B;
-    color: #101828;
+
+    background: var(--secondary);
+    color: var(--primary);
+
     font-size: 35px;
+
     border-radius: 50%;
 }
 
 .thank-you-label {
-    color: #D6A52B;
+    color: var(--secondary);
+
     font-weight: 800;
     letter-spacing: 2px;
     font-size: 14px;
+
     margin-bottom: 15px;
 }
 
 .thank-you-card h1 {
-    color: #101828;
+    color: var(--primary);
     font-size: 32px;
     margin-bottom: 20px;
 }
@@ -1331,7 +1635,7 @@ select {
 }
 
 .thank-you-subtext {
-    color: #64748B;
+    color: var(--gray);
     font-size: 14px;
     margin-bottom: 30px;
 }
@@ -1348,33 +1652,17 @@ select {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    text-decoration: none;
 }
 
 .thank-you-footer {
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid var(--border);
+
     margin-top: 35px;
     padding-top: 20px;
-    color: #64748B;
+
+    color: var(--gray);
     font-size: 13px;
 }
 
-@media (max-width: 600px) {
 
-    .thank-you-card {
-        padding: 40px 20px;
-    }
-
-    .thank-you-card h1 {
-        font-size: 25px;
-    }
-
-    .thank-you-buttons {
-        flex-direction: column;
-    }
-
-    .thank-you-buttons .btn {
-        width: 100%;
-    }
-
-}
+/* FIN DU STYLE.CSS */
