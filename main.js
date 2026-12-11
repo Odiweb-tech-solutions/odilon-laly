@@ -420,3 +420,30 @@ if (contactForm) {
     });
 }
 
+// ======================================
+// TRANSMETTRE LE PDF A LA PAGE MERCI
+// ======================================
+
+// Convertir le PDF en données
+const pdfData = pdf.output("datauristring");
+
+// Enregistrer temporairement le PDF
+try {
+    sessionStorage.setItem("odiweb_pdf", pdfData);
+
+    sessionStorage.setItem(
+        "odiweb_pdf_name",
+        "Demande-ODIWEB.pdf"
+    );
+
+    // Rediriger vers la page Merci
+    window.location.href = "merci.html";
+
+} catch (error) {
+    alert(
+        "Impossible de préparer votre PDF. " +
+        "Veuillez réessayer."
+    );
+}
+
+
