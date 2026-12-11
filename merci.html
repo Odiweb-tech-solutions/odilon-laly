@@ -311,60 +311,38 @@
     }
 
     // Partager le PDF sur WhatsApp
-    shareButton.addEventListener("click", async function() {
 
-        if (!pdfFile) {
-            alert("Votre PDF n'est pas encore prêt.");
-            return;
-        }
+shareButton.addEventListener("click", function() {
 
-        if (
-            navigator.share &&
-            navigator.canShare &&
-            navigator.canShare({ files: [pdfFile] })
-        ) {
+    if (!pdfFile || !pdfUrl) {
+        alert("Votre PDF n'est pas encore prêt.");
+        return;
+    }
 
-            try {
+    // Télécharger le PDF
+    const lien = document.createElement("a");
+    lien.href = pdfUrl;
+    lien.download = pdfName;
+    document.body.appendChild(lien);
+    lien.click();
+    lien.remove();
 
-                await navigator.share({
-                    title: "Demande ODIWEB TECH SOLUTIONS",
-                    text: "Bonjour ODIWEB TECH SOLUTIONS, voici ma fiche de demande.",
-                    files: [pdfFile]
-                });
+    // Préparer le message WhatsApp
+    const texte = encodeURIComponent(
+        "Bonjour ODIWEB TECH SOLUTIONS !\n\n" +
+        "Je vous transmets ma fiche de demande de service " +
+        "au format PDF. Merci."
+    );
 
-            } catch (error) {
+    // Ouvrir directement la conversation ODIWEB
+    setTimeout(function() {
+        window.location.href =
+            "https://wa.me/2290150510966?text=" + texte;
+    }, 1000);
 
-                if (error.name !== "AbortError") {
-                    alert("Le partage a échoué. Réessayez.");
-                }
+});
 
-            }
-
-        } else {
-
-            // Télécharger le PDF si le partage de fichier
-            // n'est pas disponible sur le navigateur
-            const lien = document.createElement("a");
-
-            lien.href = pdfUrl;
-            lien.download = pdfName;
-
-            lien.click();
-
-            alert(
-                "Votre PDF a été téléchargé. " +
-                "Joignez-le à votre message WhatsApp."
-            );
-
-            window.location.href =
-                "https://wa.me/2290150510966?text=" +
-                encodeURIComponent(
-                    "Bonjour ODIWEB TECH SOLUTIONS, voici ma fiche de demande."
-                );
-
-        }
-
-    });
+  
 
 </script>
 
