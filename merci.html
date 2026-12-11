@@ -1,74 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Merci d'avoir contacté ODIWEB TECH SOLUTIONS. Nous vous remercions pour votre confiance.">
+    <title>Merci - ODIWEB TECH SOLUTIONS</title>
 
-    <title>Merci pour votre message | ODIWEB TECH SOLUTIONS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="responsive.css">
+        body {
+            font-family: Arial, sans-serif;
+            background: #F3F5F8;
+            color: #101828;
+            padding: 25px 15px;
+        }
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        .merci-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #FFFFFF;
+            padding: 35px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .check-icon {
+            width: 85px;
+            height: 85px;
+            background: #D6A52B;
+            color: #101828;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 0 auto 25px;
+        }
+
+        .brand {
+            color: #D6A52B;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #64748B;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .pdf-section {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .pdf-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        #pdfPreview {
+            width: 100%;
+            height: 450px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .share-btn {
+            display: block;
+            width: 100%;
+            padding: 17px 12px;
+            border: none;
+            border-radius: 10px;
+            background: #168B50;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .share-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .instructions {
+            margin: 18px 0;
+            padding: 15px;
+            background: #FFF8E6;
+            border-radius: 10px;
+            color: #475569;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #101828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            border-top: 1px solid #E2E8F0;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 480px) {
+            .merci-container {
+                padding: 25px 17px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            #pdfPreview {
+                height: 350px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <main class="thank-you-page">
+<div class="merci-container">
 
-        <div class="thank-you-card">
+    <div class="check-icon">✓</div>
 
-            <div class="thank-you-icon">
-                <i class="fas fa-check"></i>
-            </div>
+    <div class="brand">
+        ODIWEB TECH SOLUTIONS
+    </div>
 
-            <p class="thank-you-label">
-                ODIWEB TECH SOLUTIONS
-            </p>
+    <h1>Merci pour votre confiance !</h1>
 
-            <h1>Merci pour votre message !</h1>
+    <p class="description">
+        Votre fiche de demande a été générée avec succès.
+        Nous vous remercions pour l'intérêt que vous portez
+        à nos services.
+    </p>
 
-            <p class="thank-you-text">
-                Votre demande a bien été prise en compte.
-                Nous vous remercions pour votre intérêt envers
-                nos services.
-            </p>
+    <div class="pdf-section">
 
-            <p class="thank-you-subtext">
-                Nous vous répondrons dès que possible.
-            </p>
-
-            <div class="thank-you-buttons">
-
-                <a href="index.html" class="btn btn-primary">
-                    <i class="fas fa-home"></i>
-                    Retour à l'accueil
-                </a>
-
-                <a href="https://wa.me/2290150510966"
-                   class="btn btn-outline"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i>
-                    Nous contacter
-                </a>
-
-            </div>
-
-            <div class="thank-you-footer">
-                <p>
-                    Votre idée. Notre technologie.
-                    Votre présence en ligne.
-                </p>
-            </div>
-
+        <div class="pdf-title">
+            📄 Votre fiche de demande PDF
         </div>
 
-    </main>
+        <iframe
+            id="pdfPreview"
+            title="Aperçu de votre fiche PDF">
+        </iframe>
+
+    </div>
+
+    <div class="instructions">
+        <strong>Dernière étape :</strong><br>
+        Cliquez sur le bouton ci-dessous pour partager
+        votre fiche PDF sur WhatsApp avec notre administrateur.
+        Choisissez WhatsApp, puis confirmez l'envoi du document.
+    </div>
+
+    <button id="sharePdf" class="share-btn">
+        Envoyer mon fichier PDF par WhatsApp
+    </button>
+
+    <a href="index.html" class="home-btn">
+        ← Retour à l'accueil
+    </a>
+
+    <div class="footer">
+        <strong>ODIWEB TECH SOLUTIONS</strong><br>
+        Votre idée. Notre technologie. Votre présence en ligne.
+        <br><br>
+        WhatsApp : 01 50 51 09 66
+    </div>
+
+</div>
+
+<script>
+
+    // Récupérer le PDF enregistré depuis main.js
+    const pdfData = sessionStorage.getItem("odiweb_pdf");
+
+    const pdfName =
+        sessionStorage.getItem("odiweb_pdf_name")
+        || "Demande-ODIWEB.pdf";
+
+    const preview = document.getElementById("pdfPreview");
+    const shareButton = document.getElementById("sharePdf");
+
+    let pdfFile = null;
+    let pdfUrl = null;
+
+    if (pdfData) {
+
+        try {
+
+            // Convertir les données PDF en fichier
+            const response = fetch(pdfData);
+
+            response.then(async function(result) {
+
+                const blob = await result.blob();
+
+                pdfFile = new File(
+                    [blob],
+                    pdfName,
+                    { type: "application/pdf" }
+                );
+
+                pdfUrl = URL.createObjectURL(blob);
+
+                // Afficher le PDF dans la page
+                preview.src = pdfUrl;
+
+            }).catch(function(error) {
+
+                console.error(error);
+
+                preview.style.display = "none";
+
+                alert("Impossible d'afficher votre PDF.");
+
+            });
+
+        } catch (error) {
+
+            alert("Erreur lors de la récupération du PDF.");
+
+        }
+
+    } else {
+
+        shareButton.disabled = true;
+
+        preview.style.display = "none";
+
+        document.querySelector(".instructions").textContent =
+            "Aucun PDF n'a été retrouvé. Veuillez retourner au formulaire et générer votre fiche à nouveau.";
+
+        shareButton.textContent = "PDF indisponible";
+
+    }
+
+    // Partager le PDF sur WhatsApp
+    shareButton.addEventListener("click", async function() {
+
+        if (!pdfFile) {
+            alert("Votre PDF n'est pas encore prêt.");
+            return;
+        }
+
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [pdfFile] })
+        ) {
+
+            try {
+
+                await navigator.share({
+                    title: "Demande ODIWEB TECH SOLUTIONS",
+                    text: "Bonjour ODIWEB TECH SOLUTIONS, voici ma fiche de demande.",
+                    files: [pdfFile]
+                });
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+                    alert("Le partage a échoué. Réessayez.");
+                }
+
+            }
+
+        } else {
+
+            // Télécharger le PDF si le partage de fichier
+            // n'est pas disponible sur le navigateur
+            const lien = document.createElement("a");
+
+            lien.href = pdfUrl;
+            lien.download = pdfName;
+
+            lien.click();
+
+            alert(
+                "Votre PDF a été téléchargé. " +
+                "Joignez-le à votre message WhatsApp."
+            );
+
+            window.location.href =
+                "https://wa.me/2290150510966?text=" +
+                encodeURIComponent(
+                    "Bonjour ODIWEB TECH SOLUTIONS, voici ma fiche de demande."
+                );
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
