@@ -98,6 +98,194 @@ select {
     font-size: 16px;
 }
 
+
+/* =========================================
+   HEADER - ODIWEB TECH SOLUTIONS
+========================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(16, 24, 40, 0.96);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(214, 165, 43, 0.2);
+    transition: all 0.3s ease;
+}
+
+.header.scrolled {
+    background: rgba(16, 24, 40, 0.98);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.logo span {
+    color: #D6A52B;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a {
+    color: #D0D5DD;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: #D6A52B;
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #D6A52B;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LANGUE */
+
+.language-selector {
+    position: relative;
+}
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.language-toggle:hover {
+    border-color: #D6A52B;
+    color: #D6A52B;
+}
+
+.language-menu {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    min-width: 130px;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.language-menu.active {
+    display: block;
+}
+
+.language-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    color: #101828;
+    border-radius: 5px;
+}
+
+.language-menu button:hover {
+    background: #F8FAFC;
+    color: #B8860B;
+}
+
+/* CONTACT */
+
+.header-contact {
+    padding: 11px 20px;
+    background: #D6A52B;
+    color: #101828;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.header-contact:hover {
+    background: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* MENU MOBILE */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #FFFFFF;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    color: #D6A52B;
+    border-color: #D6A52B;
+}
+
 /* 4. HEADER */
 .header {
     width: 100%;
