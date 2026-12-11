@@ -299,23 +299,26 @@ document.addEventListener("DOMContentLoaded", function () {
    FIN DU FICHIER MAIN.JS
 ========================================= */
 
-// ======================================
-// FORMULAIRE ODIWEB - GENERATION PDF
-// ======================================
+
+ // ======================================
+ // FORMULAIRE ODIWEB - GENERATION PDF
+ // ======================================
 
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
+
     contactForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
-        // Vérifier que jsPDF est disponible
+        // Vérifier jsPDF
         if (!window.jspdf) {
-            alert("Impossible de générer le PDF. Vérifiez votre connexion Internet.");
+            alert("La bibliothèque PDF n'est pas chargée. Vérifiez votre connexion.");
             return;
         }
 
-        // Récupérer les informations du client
+        // Récupérer les informations
         const nom = document.getElementById("client-name").value.trim();
         const email = document.getElementById("client-email").value.trim();
         const telephone = document.getElementById("client-phone").value.trim();
@@ -323,11 +326,11 @@ if (contactForm) {
         const budget = document.getElementById("client-budget").value || "Non précisé";
         const message = document.getElementById("client-message").value.trim();
 
-        // Créer le document PDF
+        // Créer le PDF
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF();
 
-        // En-tête
+        // EN-TÊTE
         pdf.setFillColor(16, 24, 40);
         pdf.rect(0, 0, 210, 35, "F");
 
@@ -339,7 +342,7 @@ if (contactForm) {
         pdf.setFontSize(10);
         pdf.text("FICHE DE DEMANDE DE SERVICE", 15, 27);
 
-        // Contenu
+        // INFORMATIONS CLIENT
         pdf.setTextColor(30, 30, 30);
         pdf.setFontSize(12);
 
@@ -360,16 +363,19 @@ if (contactForm) {
         ];
 
         lignes.forEach(([titre, valeur]) => {
+
             pdf.setFont(undefined, "bold");
             pdf.text(titre + " :", 15, y);
 
             pdf.setFont(undefined, "normal");
+
             const texte = pdf.splitTextToSize(valeur, 115);
             pdf.text(texte, 75, y);
 
             y += Math.max(9, texte.length * 6);
         });
 
+        // DESCRIPTION DU PROJET
         y += 8;
 
         pdf.setFont(undefined, "bold");
@@ -377,73 +383,62 @@ if (contactForm) {
         y += 10;
 
         pdf.setFont(undefined, "normal");
+
         const description = pdf.splitTextToSize(message, 175);
 
         description.forEach(ligne => {
+
             if (y > 275) {
                 pdf.addPage();
                 y = 20;
             }
+
             pdf.text(ligne, 15, y);
             y += 7;
         });
 
-        // Pied de page
+        // PIED DE PAGE
         pdf.setFontSize(9);
         pdf.setTextColor(120, 120, 120);
-        pdf.text("ODIWEB TECH SOLUTIONS - Votre idée. Notre technologie.", 15, 285);
 
-        // Télécharger le PDF
+        pdf.text(
+            "ODIWEB TECH SOLUTIONS - Votre idée. Notre technologie.",
+            15, 285
+        );
+
+        // NOM DU FICHIER
         const nomFichier = "Demande-ODIWEB-" +
             nom.replace(/[^a-zA-Z0-9]/g, "-") + ".pdf";
 
-        pdf.save(nomFichier);
+        // ======================================
+        // ENREGISTRER LE PDF TEMPORAIREMENT
+        // ======================================
 
-        // Préparer WhatsApp
-        const numeroWhatsApp = "2290150510966";
+        try {
 
-        const texteWhatsApp =
-            "Bonjour ODIWEB TECH SOLUTIONS !%0A%0A" +
-            "Je viens de remplir votre formulaire de demande.%0A" +
-            "Nom : " + encodeURIComponent(nom) + "%0A" +
-            "Service : " + encodeURIComponent(service) + "%0A%0A" +
-            "Je vais vous transmettre ma fiche PDF.";
+            const pdfData = pdf.output("datauristring");
 
-        const lienWhatsApp =
-            "https://wa.me/" + numeroWhatsApp +
-            "?text=" + texteWhatsApp;
+            sessionStorage.setItem("odiweb_pdf", pdfData);
 
-        // Ouvrir WhatsApp
-        setTimeout(function() {
-            window.location.href = lienWhatsApp;
-        }, 1200);
+            sessionStorage.setItem(
+                "odiweb_pdf_name",
+                nomFichier
+            );
+
+            // REDIRECTION VERS LA PAGE MERCI
+            window.location.href = "merci.html";
+
+        } catch (error) {
+
+            console.error("Erreur PDF :", error);
+
+            alert(
+                "Impossible de préparer votre document PDF. " +
+                "Veuillez réessayer."
+            );
+
+        }
+
     });
+
 }
-
-// ======================================
-// TRANSMETTRE LE PDF A LA PAGE MERCI
-// ======================================
-
-// Convertir le PDF en données
-const pdfData = pdf.output("datauristring");
-
-// Enregistrer temporairement le PDF
-try {
-    sessionStorage.setItem("odiweb_pdf", pdfData);
-
-    sessionStorage.setItem(
-        "odiweb_pdf_name",
-        "Demande-ODIWEB.pdf"
-    );
-
-    // Rediriger vers la page Merci
-    window.location.href = "merci.html";
-
-} catch (error) {
-    alert(
-        "Impossible de préparer votre PDF. " +
-        "Veuillez réessayer."
-    );
-}
-
-
