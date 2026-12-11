@@ -1220,170 +1220,91 @@
 
 
 <div class="contact-form-container">
+    <h3>Envoyez-nous votre demande</h3>
+    <p>
+        Remplissez ce formulaire pour générer votre
+        fiche de demande au format PDF.
+    </p>
 
-    <h3>Envoyez-nous un message</h3>
-
-    <form action="https://formsubmit.co/odilonlaly000@gmail.com"
-          method="POST"
-          class="contact-form">
-
-        <!-- CONFIGURATION FORMSUBMIT -->
-
-        <input type="hidden"
-               name="_subject"
-               value="Nouvelle demande - ODIWEB TECH SOLUTIONS">
-
-        <input type="hidden"
-               name="_next"
-               value="https://odiweb-tech-solutions.github.io/odilon-laly/merci.html">
-
-        <input type="hidden"
-               name="_template"
-               value="table">
-
-        <!-- Protection anti-spam -->
-
-        <input type="text"
-               name="_honey"
-               style="display:none"
-               tabindex="-1"
-               autocomplete="off">
-
-        <!-- NOM DU CLIENT -->
+    <form id="contactForm" class="contact-form">
 
         <div class="form-group">
-
             <label for="client-name">Votre nom complet</label>
-
-            <input type="text"
-                   id="client-name"
-                   name="Nom du client"
-                   placeholder="Entrez votre nom"
+            <input type="text" id="client-name"
+                   name="nom" placeholder="Entrez votre nom"
                    required>
-
         </div>
 
-        <!-- EMAIL -->
-
         <div class="form-group">
-
             <label for="client-email">Votre adresse e-mail</label>
-
-            <input type="email"
-                   id="client-email"
-                   name="Email du client"
-                   placeholder="exemple@gmail.com"
+            <input type="email" id="client-email"
+                   name="email" placeholder="exemple@gmail.com"
                    required>
-
         </div>
 
-        <!-- TELEPHONE -->
-
         <div class="form-group">
-
             <label for="client-phone">Votre numéro WhatsApp</label>
-
-            <input type="tel"
-                   id="client-phone"
-                   name="Téléphone du client"
-                   placeholder="+229 XX XX XX XX XX">
-
+            <input type="tel" id="client-phone"
+                   name="telephone"
+                   placeholder="+229 XX XX XX XX XX"
+                   required>
         </div>
 
-        <!-- SERVICE -->
-
         <div class="form-group">
-
             <label for="client-service">Service souhaité</label>
-
-            <select id="client-service"
-                    name="Service demandé"
-                    required>
-
+            <select id="client-service" name="service" required>
                 <option value="">Choisissez un service</option>
-
                 <option value="Site web vitrine">
                     Site web vitrine professionnel
                 </option>
-
                 <option value="Boutique en ligne">
                     Boutique en ligne
                 </option>
-
                 <option value="Design graphique">
                     Design graphique et affiche publicitaire
                 </option>
-
-                <option value="Autre demande">
-                    Autre demande
-                </option>
-
+                <option value="Autre demande">Autre demande</option>
             </select>
-
         </div>
 
-        <!-- BUDGET -->
-
         <div class="form-group">
-
-            <label for="client-budget">Budget estimé (facultatif)</label>
-
-            <select id="client-budget"
-                    name="Budget estimé">
-
+            <label for="client-budget">Budget estimé</label>
+            <select id="client-budget" name="budget">
                 <option value="">Choisissez votre budget</option>
-
                 <option value="Moins de 50 000 FCFA">
                     Moins de 50 000 FCFA
                 </option>
-
                 <option value="50 000 à 100 000 FCFA">
                     50 000 à 100 000 FCFA
                 </option>
-
                 <option value="100 000 à 250 000 FCFA">
                     100 000 à 250 000 FCFA
                 </option>
-
                 <option value="Plus de 250 000 FCFA">
                     Plus de 250 000 FCFA
                 </option>
-
-                <option value="À discuter">
-                    À discuter
-                </option>
-
+                <option value="À discuter">À discuter</option>
             </select>
-
         </div>
-
-        <!-- MESSAGE -->
 
         <div class="form-group">
-
-            <label for="client-message">Décrivez votre projet</label>
-
-            <textarea id="client-message"
-                      name="Message du client"
+            <label for="client-message">
+                Décrivez votre projet
+            </label>
+            <textarea id="client-message" name="message"
                       placeholder="Expliquez-nous votre besoin..."
-                      required></textarea>
-
+                      rows="5" required></textarea>
         </div>
-
-        <!-- BOUTON ENVOYER -->
 
         <button type="submit"
                 class="btn btn-primary form-submit">
-
-            Envoyer ma demande
-
-            <i class="fas fa-paper-plane"></i>
-
+            Générer ma fiche PDF
+            <i class="fas fa-file-pdf"></i>
         </button>
 
     </form>
-
 </div>
+
 
         </div>
 
@@ -1530,6 +1451,8 @@
 <script src="translations.js"></script>
 <script src="projects.js"></script>
 <script src="main.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 </body>
 </html>
