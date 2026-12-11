@@ -298,3 +298,125 @@ document.addEventListener("DOMContentLoaded", function () {
 /* =========================================
    FIN DU FICHIER MAIN.JS
 ========================================= */
+
+// ======================================
+// FORMULAIRE ODIWEB - GENERATION PDF
+// ======================================
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Vérifier que jsPDF est disponible
+        if (!window.jspdf) {
+            alert("Impossible de générer le PDF. Vérifiez votre connexion Internet.");
+            return;
+        }
+
+        // Récupérer les informations du client
+        const nom = document.getElementById("client-name").value.trim();
+        const email = document.getElementById("client-email").value.trim();
+        const telephone = document.getElementById("client-phone").value.trim();
+        const service = document.getElementById("client-service").value;
+        const budget = document.getElementById("client-budget").value || "Non précisé";
+        const message = document.getElementById("client-message").value.trim();
+
+        // Créer le document PDF
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+
+        // En-tête
+        pdf.setFillColor(16, 24, 40);
+        pdf.rect(0, 0, 210, 35, "F");
+
+        pdf.setTextColor(214, 165, 43);
+        pdf.setFontSize(20);
+        pdf.text("ODIWEB TECH SOLUTIONS", 15, 17);
+
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(10);
+        pdf.text("FICHE DE DEMANDE DE SERVICE", 15, 27);
+
+        // Contenu
+        pdf.setTextColor(30, 30, 30);
+        pdf.setFontSize(12);
+
+        let y = 50;
+
+        pdf.setFont(undefined, "bold");
+        pdf.text("INFORMATIONS DU CLIENT", 15, y);
+        y += 12;
+
+        pdf.setFont(undefined, "normal");
+
+        const lignes = [
+            ["Nom complet", nom],
+            ["Adresse e-mail", email],
+            ["Téléphone WhatsApp", telephone],
+            ["Service demandé", service],
+            ["Budget estimé", budget]
+        ];
+
+        lignes.forEach(([titre, valeur]) => {
+            pdf.setFont(undefined, "bold");
+            pdf.text(titre + " :", 15, y);
+
+            pdf.setFont(undefined, "normal");
+            const texte = pdf.splitTextToSize(valeur, 115);
+            pdf.text(texte, 75, y);
+
+            y += Math.max(9, texte.length * 6);
+        });
+
+        y += 8;
+
+        pdf.setFont(undefined, "bold");
+        pdf.text("DESCRIPTION DU PROJET", 15, y);
+        y += 10;
+
+        pdf.setFont(undefined, "normal");
+        const description = pdf.splitTextToSize(message, 175);
+
+        description.forEach(ligne => {
+            if (y > 275) {
+                pdf.addPage();
+                y = 20;
+            }
+            pdf.text(ligne, 15, y);
+            y += 7;
+        });
+
+        // Pied de page
+        pdf.setFontSize(9);
+        pdf.setTextColor(120, 120, 120);
+        pdf.text("ODIWEB TECH SOLUTIONS - Votre idée. Notre technologie.", 15, 285);
+
+        // Télécharger le PDF
+        const nomFichier = "Demande-ODIWEB-" +
+            nom.replace(/[^a-zA-Z0-9]/g, "-") + ".pdf";
+
+        pdf.save(nomFichier);
+
+        // Préparer WhatsApp
+        const numeroWhatsApp = "2290150510966";
+
+        const texteWhatsApp =
+            "Bonjour ODIWEB TECH SOLUTIONS !%0A%0A" +
+            "Je viens de remplir votre formulaire de demande.%0A" +
+            "Nom : " + encodeURIComponent(nom) + "%0A" +
+            "Service : " + encodeURIComponent(service) + "%0A%0A" +
+            "Je vais vous transmettre ma fiche PDF.";
+
+        const lienWhatsApp =
+            "https://wa.me/" + numeroWhatsApp +
+            "?text=" + texteWhatsApp;
+
+        // Ouvrir WhatsApp
+        setTimeout(function() {
+            window.location.href = lienWhatsApp;
+        }, 1200);
+    });
+}
+
