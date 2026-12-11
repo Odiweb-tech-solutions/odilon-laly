@@ -690,3 +690,109 @@
 /* =========================================
    FIN DU RESPONSIVE.CSS
 ========================================= */
+
+
+/* =========================================
+   CORRECTION CARTE FLOTTANTE SUR MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hero-image {
+        position: relative;
+        width: 100%;
+        min-height: 440px;
+        padding-bottom: 70px;
+    }
+
+    .hero-image-frame {
+        width: 100%;
+        max-width: 340px;
+        height: 380px;
+        margin: 0 auto;
+    }
+
+    .hero-floating-card {
+        position: absolute;
+
+        /* Centrer la carte */
+        left: 50%;
+        bottom: 10px;
+        translate: -50% 0;
+
+        /* Empêcher le débordement */
+        width: calc(100% - 24px);
+        max-width: 360px;
+        min-width: 0;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        padding: 14px;
+        box-sizing: border-box;
+
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 15px;
+
+        /* Désactiver l'ancienne animation */
+        animation: none;
+    }
+
+    .hero-floating-card > i {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .hero-floating-card div {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .hero-floating-card strong {
+        display: block;
+        font-size: 14px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-floating-card span {
+        display: block;
+        font-size: 11px;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+
+    .hero-floating-card {
+        padding: 11px;
+        gap: 9px;
+    }
+
+    .hero-floating-card > i {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .hero-floating-card strong {
+        font-size: 12px;
+    }
+
+    .hero-floating-card span {
+        font-size: 10px;
+    }
+
+}
+
